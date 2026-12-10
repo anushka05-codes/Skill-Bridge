@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillBridge — AI-Powered Career Intelligence Platform</title>
+  <meta name="description" content="SkillBridge analyzes your existing skills against industry job requirements, identifies skill gaps, and builds a personalized learning roadmap." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="#101713" stroke="url(#sbGrad)" stroke-width="1.6"/>
+            <path d="M9 23C12.5 14 23.5 14 27 23" stroke="#B6FF5C" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M12 18.5C15 12.5 21 12.5 24 18.5" stroke="#36D98A" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+            <circle cx="9" cy="23" r="2.2" fill="#B6FF5C"/>
+            <circle cx="27" cy="23" r="2.2" fill="#36D98A"/>
+            <defs>
+              <linearGradient id="sbGrad" x1="2" y1="2" x2="34" y2="34">
+                <stop stop-color="#B6FF5C"/>
+                <stop offset="1" stop-color="#36D98A"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>SkillBridge</strong>
+          <small>Career Intelligence</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-view="home">Home</a>
+        <a href="#careers" class="nav-link" data-view="careers">Explore Careers</a>
+        <a href="#analyzer" class="nav-link" data-view="analyzer">Skill Analyzer</a>
+        <a href="#dashboard" class="nav-link" data-view="dashboard">Dashboard</a>
+        <a href="#roadmap" class="nav-link" data-view="roadmap">Roadmap</a>
+        <a href="#how-it-works" class="nav-link" data-scroll="how-it-works">How It Works</a>
+        <a href="#about" class="nav-link" data-scroll="about">About</a>
+      </nav>
+
+      <div class="nav-actions" id="navActions">
+        <div class="guest-actions" id="guestActions">
+          <button type="button" class="btn btn-ghost" id="openLoginBtn">Login</button>
+          <button type="button" class="btn btn-primary" id="openRegisterBtn">Get Started</button>
+        </div>
+        <div class="user-actions hidden" id="userActions">
+          <button type="button" class="user-pill" id="openProfileBtn" title="View Profile">
+            <span class="user-avatar" id="navUserAvatar">AS</span>
+            <span class="user-pill-text">
+              <strong id="navUserName">Student</strong>
+              <small id="navUserRole">Data Analyst</small>
+            </span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer hidden" id="mobileDrawer">
+      <a href="#home" class="mobile-link" data-view="home">Home</a>
+      <a href="#careers" class="mobile-link" data-view="careers">Explore Careers</a>
+      <a href="#analyzer" class="mobile-link" data-view="analyzer">AI Skill Gap Analyzer</a>
+      <a href="#dashboard" class="mobile-link" data-view="dashboard">Student Dashboard</a>
+      <a href="#roadmap" class="mobile-link" data-view="roadmap">Learning Roadmap</a>
+      <a href="#how-it-works" class="mobile-link" data-scroll="how-it-works">How It Works</a>
+      <a href="#about" class="mobile-link" data-scroll="about">About</a>
+      <div class="mobile-drawer-footer" id="mobileAuthFooter">
+        <button type="button" class="btn btn-ghost w-full" id="mobileLoginBtn">Login</button>
+        <button type="button" class="btn btn-primary w-full" id="mobileRegisterBtn">Get Started</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- ==================== VIEW 1: LANDING PAGE ==================== -->
+    <section class="view active" id="view-home">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="hero-badge">
+              <span class="pulse-dot"></span>
+              <span>AI-POWERED CAREER INTELLIGENCE</span>
+            </div>
+            <h1 class="hero-title">
+              Your Skills. Your Potential.
+              <span class="gradient-text">Your Next Opportunity.</span>
+            </h1>
+            <p class="hero-subtitle">
+              Discover where you stand, identify what you're missing, and build a personalized roadmap to your dream career.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary btn-lg" data-goto="analyzer">
+                <span>Analyze My Skills</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" data-goto="careers">
+                Explore Careers
+              </button>
+              <button type="button" class="btn btn-ghost btn-lg" id="heroDemoBtn">
+                Try Live Demo
+              </button>
+            </div>
+
+            <div class="hero-metrics-strip">
+              <div class="metric-chip">
+                <strong>7+</strong>
+                <span>Industry Career Tracks</span>
+              </div>
+              <div class="metric-chip">
+                <strong>Pandas</strong>
+                <span>Weighted Gap Scoring</span>
+              </div>
+              <div class="metric-chip">
+                <strong>3-Tier</strong>
+                <span>Actionable Roadmaps</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side: Interactive Dashboard Preview + Animated Neon Light Trails -->
+          <div class="hero-visual">
+            <canvas id="heroTrailCanvas" class="hero-trail-canvas" aria-hidden="true"></canvas>
+            <div class="hero-glow-ring" aria-hidden="true"></div>
+
+            <div class="glass-card hero-preview-card">
+              <div class="preview-header">
+                <div class="preview-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="preview-tabs" id="heroPreviewTabs">
+                  <button type="button" class="preview-tab active" data-preview-role="data-analyst">Data Analyst</button>
+                  <button type="button" class="preview-tab" data-preview-role="software-developer">Software Dev</button>
+                  <button type="button" class="preview-tab" data-preview-role="ai-ml-engineer">AI/ML Eng</button>
+                </div>
+              </div>
+
+              <div class="preview-top-row">
+                <div class="preview-ring-box">
+                  <svg class="ring-svg" viewBox="0 0 110 110">
+                    <circle class="ring-track" cx="55" cy="55" r="46" />
+                    <circle class="ring-fill" id="heroPreviewRing" cx="55" cy="55" r="46" stroke-dasharray="289" stroke-dashoffset="92" />
+                  </svg>
+                  <div class="ring-center">
+                    <strong id="heroPreviewScore">68%</strong>
+                    <small>Match</small>
+                  </div>
+                </div>
+
+                <div class="preview-role-summary">
+                  <span class="tag tag-emerald" id="heroPreviewCompany">Target: Amazon</span>
+                  <h3 id="heroPreviewTitle">Data Analyst Readiness</h3>
+                  <p id="heroPreviewStatus">Competitive Candidate — 4 critical gaps identified</p>
+                </div>
+              </div>
+
+              <div class="preview-section">
+                <div class="preview-section-title">
+                  <span>Skill Analysis</span>
+                  <span class="mono-muted">Benchmark Coverage</span>
+                </div>
+                <div class="preview-bars" id="heroPreviewBars"></div>
+              </div>
+
+              <div class="preview-bottom-grid">
+                <div class="preview-mini-panel">
+                  <span class="mini-label">Missing Priority Skills</span>
+                  <div class="mini-tags" id="heroPreviewMissing"></div>
+                </div>
+                <div class="preview-mini-panel">
+                  <span class="mini-label">Next Roadmap Steps</span>
+                  <ul class="mini-roadmap-list" id="heroPreviewRoadmap"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works Section -->
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow">HOW SKILLBRIDGE WORKS</span>
+            <h2>From Career Confusion to a Clear Execution Plan</h2>
+            <p>Built on a 5-stage career intelligence pipeline combining weighted skill normalization, role-requirement matrices, and structured roadmaps.</p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="glass-card step-card">
+              <span class="step-num">01</span>
+              <h3>Target Role</h3>
+              <p>Select your target job title and optional dream company benchmark (e.g., Amazon, Google, Microsoft).</p>
+            </article>
+            <article class="glass-card step-card">
+              <span class="step-num">02</span>
+              <h3>Skill Profile</h3>
+              <p>Add your current technical and soft skills with proficiency levels, or auto-extract them from text.</p>
+            </article>
+            <article class="glass-card step-card">
+              <span class="step-num">03</span>
+              <h3>Weighted Compare</h3>
+              <p>Our Pandas engine normalizes aliases and calculates an exact deterministic match score against industry benchmarks.</p>
+            </article>
+            <article class="glass-card step-card">
+              <span class="step-num">04</span>
+              <h3>Prioritize Gaps</h3>
+              <p>Distinguish skills you already possess, skills needing proficiency upgrades, and critical missing competencies.</p>
+            </article>
+            <article class="glass-card step-card">
+              <span class="step-num">05</span>
+              <h3>Track Roadmap</h3>
+              <p>Follow Beginner, Intermediate, and Advanced milestones with curated free resources and project ideas.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Careers Preview -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-head split-head">
+            <div>
+              <span class="section-eyebrow">CAREER INTELLIGENCE INDEX</span>
+              <h2>Explore High-Growth Tech & Data Roles</h2>
+            </div>
+            <button type="button" class="btn btn-secondary" data-goto="careers">View All 7 Roles →</button>
+          </div>
+          <div class="careers-preview-grid" id="homeCareersPreview"></div>
+        </div>
+      </section>
+
+      <!-- About & Architecture Transparency Section -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="glass-card about-panel">
+            <div class="about-grid">
+              <div>
+                <span class="section-eyebrow">ABOUT SKILLBRIDGE</span>
+                <h2>Bridge the Gap. Build Your Future.</h2>
+                <p>
+                  Students often target dream roles without knowing which specific skills matter most or in what order to learn them.
+                  SkillBridge unifies role requirements, personalized skill-gap scoring, and progress tracking into one transparent platform.
+                </p>
+                <div class="about-badges">
+                  <span class="tag tag-lime">Flask REST API</span>
+                  <span class="tag tag-emerald">Pandas Matrix Engine</span>
+                  <span class="tag tag-neutral">SQLite Persistence</span>
+                  <span class="tag tag-neutral">Chart.js Analytics</span>
+                </div>
+              </div>
+              <div class="about-transparency">
+                <h4>Transparent Scoring & Scope</h4>
+                <ul>
+                  <li><strong>Deterministic Match Formula:</strong> Every score equals earned weighted proficiency divided by total role skill weights — never random numbers.</li>
+                  <li><strong>AI-Ready Architecture:</strong> Reliable rule-based + Pandas matching runs offline with a structured provider hook for LLM enrichment.</li>
+                  <li><strong>Honest Benchmarks:</strong> Curated role templates represent common industry requirements; real postings vary by team and seniority.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: STUDENT DASHBOARD ==================== -->
+    <section class="view" id="view-dashboard">
+      <div class="container page-container">
+        <div class="guest-banner glass-card hidden" id="dashboardGuestBanner">
+          <div>
+            <span class="tag tag-lime">GUEST PREVIEW MODE</span>
+            <h3>Sign in or launch the Demo Student Profile to save your progress</h3>
+            <p>Track completed roadmap milestones, view activity history, and persist skill updates in SQLite.</p>
+          </div>
+          <div class="banner-actions">
+            <button type="button" class="btn btn-primary" id="dashDemoLoginBtn">One-Click Demo Student</button>
+            <button type="button" class="btn btn-secondary" id="dashOpenLoginBtn">Login / Register</button>
+          </div>
+        </div>
+
+        <div class="dashboard-header glass-card">
+          <div class="dash-welcome">
+            <span class="section-eyebrow">STUDENT CAREER WORKSPACE</span>
+            <h1 id="dashWelcomeTitle">Welcome back, Aarav Sharma</h1>
+            <p id="dashSubtitle">Tracking your path toward <strong id="dashGoalText">Data Analyst @ Amazon</strong></p>
+          </div>
+          <div class="dash-header-actions">
+            <button type="button" class="btn btn-primary" data-goto="analyzer">Re-Run Skill Analysis</button>
+            <button type="button" class="btn btn-secondary" data-goto="roadmap">Open Learning Roadmap</button>
+          </div>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="kpi-grid">
+          <div class="glass-card kpi-card kpi-ring-card">
+            <div class="kpi-ring-wrap">
+              <svg class="ring-svg-sm" viewBox="0 0 90 90">
+                <circle class="ring-track" cx="45" cy="45" r="37" />
+                <circle class="ring-fill" id="dashReadinessRing" cx="45" cy="45" r="37" stroke-dasharray="232.5" stroke-dashoffset="232.5" />
+              </svg>
+              <strong class="ring-val" id="dashReadinessVal">0%</strong>
+            </div>
+            <div>
+              <span class="kpi-label">Overall Readiness</span>
+              <h4 id="dashReadinessLabel">Calculating...</h4>
+            </div>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Skills Match Score</span>
+            <div class="kpi-value neon-text" id="dashMatchPct">0%</div>
+            <p class="kpi-note" id="dashMatchNote">Weighted role alignment</p>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Skills Mastered</span>
+            <div class="kpi-value emerald-text" id="dashMasteredCount">0</div>
+            <p class="kpi-note" id="dashImproveNote">0 skills need improvement</p>
+          </div>
+
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Roadmap Progress</span>
+            <div class="kpi-value" id="dashRoadmapPct">0%</div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="dashRoadmapBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Main Grid -->
+        <div class="dashboard-main-grid">
+          <div class="glass-card panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Skill Coverage vs. Role Benchmark</h3>
+                <p>Comparison of your current proficiency against target expectations</p>
+              </div>
+              <span class="tag tag-emerald" id="dashRoleBadge">Data Analyst</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="dashCoverageChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Readiness Breakdown</h3>
+                <p>Mastered vs. Improve vs. Missing skills</p>
+              </div>
+            </div>
+            <div class="chart-box chart-box-sm">
+              <canvas id="dashBreakdownChart"></canvas>
+            </div>
+            <div class="profile-mini-summary" id="dashProfileOverview"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Grid: Recommended Courses & Recent Activities -->
+        <div class="dashboard-bottom-grid">
+          <div class="glass-card panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Recommended Next Learning Steps</h3>
+                <p>Highest-impact skills prioritized for your target role</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-goto="roadmap">See Full Roadmap →</button>
+            </div>
+            <div class="recommended-list" id="dashRecommendedList"></div>
+          </div>
+
+          <div class="glass-card panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Recent Activity</h3>
+                <p>Live log of your analyses & milestone completions</p>
+              </div>
+            </div>
+            <ul class="activity-feed" id="dashActivityFeed"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: AI SKILL GAP ANALYZER ==================== -->
+    <section class="view" id="view-analyzer">
+      <div class="container page-container">
+        <div class="page-head split-head">
+          <div>
+            <span class="section-eyebrow">CORE ENGINE • WEIGHTED MATRIX COMPARISON</span>
+            <h1>AI Skill Gap Analyzer</h1>
+            <p>Enter your target job role, optional dream company, and current skills to calculate your exact readiness score and gap breakdown.</p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="loadSampleBtn">
+            ⚡ Load Example: Data Analyst @ Amazon
+          </button>
+        </div>
+
+        <div class="analyzer-layout">
+          <!-- Input Form -->
+          <form class="glass-card analyzer-form" id="analyzerForm">
+            <div class="form-group">
+              <label for="targetRoleInput">Target Job Role *</label>
+              <select id="targetRoleSelect" class="input-control">
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="Business Analyst">Business Analyst</option>
+                <option value="Data Scientist">Data Scientist</option>
+                <option value="Software Developer">Software Developer</option>
+                <option value="UI/UX Designer">UI/UX Designer</option>
+                <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                <option value="AI/ML Engineer">AI/ML Engineer</option>
+                <option value="__custom__">Custom Job Role...</option>
+              </select>
+              <input type="text" id="targetRoleInput" class="input-control hidden mt-2" placeholder="Enter custom target role (e.g., Cloud Engineer)" />
+            </div>
+
+            <div class="form-group">
+              <label for="dreamCompanyInput">Dream Company <span class="muted">(Optional)</span></label>
+              <input type="text" id="dreamCompanyInput" class="input-control" placeholder="e.g., Amazon, Google, Microsoft, Deloitte..." />
+              <div class="quick-pills" id="companyQuickPills">
+                <button type="button" class="chip-btn" data-company="Amazon">Amazon</button>
+                <button type="button" class="chip-btn" data-company="Google">Google</button>
+                <button type="button" class="chip-btn" data-company="Microsoft">Microsoft</button>
+                <button type="button" class="chip-btn" data-company="Meta">Meta</button>
+                <button type="button" class="chip-btn" data-company="Deloitte">Deloitte</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label for="skillNameInput">Add Current Skills & Proficiency *</label>
+                <button type="button" class="link-btn" id="openJdModalBtn">Extract from Job Description</button>
+              </div>
+              <div class="skill-input-row">
+                <input type="text" id="skillNameInput" class="input-control" placeholder="Type a skill (e.g., Python, SQL, Power BI)" />
+                <select id="skillProficiencySelect" class="input-control prof-select">
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate" selected>Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+                <button type="button" class="btn btn-secondary" id="addSkillBtn">Add</button>
+              </div>
+              <div class="quick-pills" id="skillQuickSuggestions">
+                <button type="button" class="chip-btn" data-skill="Python">+ Python</button>
+                <button type="button" class="chip-btn" data-skill="SQL">+ SQL</button>
+                <button type="button" class="chip-btn" data-skill="Excel">+ Excel</button>
+                <button type="button" class="chip-btn" data-skill="Power BI">+ Power BI</button>
+                <button type="button" class="chip-btn" data-skill="JavaScript">+ JavaScript</button>
+                <button type="button" class="chip-btn" data-skill="Git & GitHub">+ Git & GitHub</button>
+                <button type="button" class="chip-btn" data-skill="Statistics">+ Statistics</button>
+              </div>
+            </div>
+
+            <div class="skills-bucket">
+              <div class="bucket-header">
+                <span>Your Added Skills (<strong id="addedSkillsCount">0</strong>)</span>
+                <button type="button" class="link-btn danger-link" id="clearSkillsBtn">Clear All</button>
+              </div>
+              <div class="added-skills-list" id="addedSkillsList">
+                <p class="empty-hint">No skills added yet. Add skills above or click "Load Example".</p>
+              </div>
+            </div>
+
+            <div class="form-error hidden" id="analyzerError"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-full" id="runAnalysisBtn">
+              <span>Run AI Skill Gap Analysis</span>
+            </button>
+          </form>
+
+          <!-- Results Dashboard -->
+          <div class="analyzer-results-panel">
+            <!-- Loading State -->
+            <div class="glass-card analysis-loading hidden" id="analysisLoading">
+              <div class="scanner-orb"></div>
+              <h3>Analyzing Your Skill Profile...</h3>
+              <p>Normalizing skills, computing Pandas weighted role benchmarks, and prioritizing roadmap steps.</p>
+            </div>
+
+            <!-- Empty Placeholder -->
+            <div class="glass-card analysis-placeholder" id="analysisPlaceholder">
+              <div class="placeholder-icon">◎</div>
+              <h3>Ready to Benchmark Your Career Readiness</h3>
+              <p>Submit your target role and current skills on the left to generate a transparent, weighted match score and prioritized gap breakdown.</p>
+              <button type="button" class="btn btn-secondary" id="placeholderSampleBtn">Run Sample Amazon Data Analyst Report</button>
+            </div>
+
+            <!-- Live Analysis Output -->
+            <div class="analysis-output hidden" id="analysisOutput">
+              <!-- Top Score Banner -->
+              <div class="glass-card score-banner">
+                <div class="score-ring-large">
+                  <svg class="ring-svg" viewBox="0 0 120 120">
+                    <circle class="ring-track" cx="60" cy="60" r="50" />
+                    <circle class="ring-fill" id="resMatchRing" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314" />
+                  </svg>
+                  <div class="ring-center">
+                    <strong id="resMatchScore">0%</strong>
+                    <small>Match</small>
+                  </div>
+                </div>
+
+                <div class="score-meta">
+                  <div class="score-badges">
+                    <span class="tag tag-lime" id="resReadinessLabel">Readiness</span>
+                    <span class="tag tag-neutral" id="resEngineTag">Weighted Pandas Engine</span>
+                  </div>
+                  <h2 id="resTitle">Data Analyst @ Amazon</h2>
+                  <p id="resCompanyNote" class="muted"></p>
+                  <div class="sub-scores">
+                    <div class="sub-score-pill">
+                      <span>Technical Match</span>
+                      <strong id="resTechScore">0%</strong>
+                    </div>
+                    <div class="sub-score-pill">
+                      <span>Soft Skills Match</span>
+                      <strong id="resSoftScore">0%</strong>
+                    </div>
+                    <div class="sub-score-pill">
+                      <span>Weight Earned</span>
+                      <strong id="resWeightSummary">0 / 0</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="score-cta">
+                  <button type="button" class="btn btn-primary" data-goto="roadmap">
+                    View Personalized Roadmap →
+                  </button>
+                </div>
+              </div>
+
+              <!-- 4 Breakdown Lists -->
+              <div class="gap-lists-grid">
+                <div class="glass-card gap-card">
+                  <div class="gap-card-head">
+                    <h4>✓ Skills You Possess</h4>
+                    <span class="count-pill emerald" id="countPossessed">0</span>
+                  </div>
+                  <div class="gap-items" id="listPossessed"></div>
+                </div>
+
+                <div class="glass-card gap-card">
+                  <div class="gap-card-head">
+                    <h4>↑ Skills to Improve</h4>
+                    <span class="count-pill amber" id="countImprove">0</span>
+                  </div>
+                  <div class="gap-items" id="listImprove"></div>
+                </div>
+
+                <div class="glass-card gap-card">
+                  <div class="gap-card-head">
+                    <h4>✕ Missing Technical Skills</h4>
+                    <span class="count-pill danger" id="countMissingTech">0</span>
+                  </div>
+                  <div class="gap-items" id="listMissingTech"></div>
+                </div>
+
+                <div class="glass-card gap-card">
+                  <div class="gap-card-head">
+                    <h4>◈ Missing Soft Skills</h4>
+                    <span class="count-pill neutral" id="countMissingSoft">0</span>
+                  </div>
+                  <div class="gap-items" id="listMissingSoft"></div>
+                </div>
+              </div>
+
+              <!-- Recommended Learning Order + Chart -->
+              <div class="analysis-bottom-grid">
+                <div class="glass-card panel-card">
+                  <h3>Recommended Learning Order</h3>
+                  <p class="muted mb-3">Sequenced by foundational tier and role weight priority</p>
+                  <ol class="learning-order-list" id="listLearningOrder"></ol>
+                </div>
+
+                <div class="glass-card panel-card">
+                  <h3>Proficiency Gap Chart</h3>
+                  <p class="muted mb-3">Your level vs. role benchmark per competency</p>
+                  <div class="chart-box">
+                    <canvas id="analyzerChart"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PERSONALIZED LEARNING ROADMAP ==================== -->
+    <section class="view" id="view-roadmap">
+      <div class="container page-container">
+        <div class="page-head split-head">
+          <div>
+            <span class="section-eyebrow">STEP-BY-STEP EXECUTION PLAN</span>
+            <h1>Personalized Learning Roadmap</h1>
+            <p id="roadmapRoleHeader">Structured milestones for your selected career goal</p>
+          </div>
+          <div class="roadmap-progress-summary glass-card">
+            <div>
+              <span class="muted">Milestone Completion</span>
+              <strong id="roadmapOverallPct">0%</strong>
+            </div>
+            <div class="progress-bar-bg w-48">
+              <div class="progress-bar-fill" id="roadmapOverallBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="glass-card filter-toolbar">
+          <div class="tier-tabs" id="roadmapTierTabs">
+            <button type="button" class="filter-tab active" data-tier="ALL">All Levels</button>
+            <button type="button" class="filter-tab" data-tier="Beginner">Beginner</button>
+            <button type="button" class="filter-tab" data-tier="Intermediate">Intermediate</button>
+            <button type="button" class="filter-tab" data-tier="Advanced">Advanced</button>
+          </div>
+          <div class="toolbar-right">
+            <input type="search" id="roadmapSearchInput" class="input-control search-sm" placeholder="Search skills or projects..." />
+            <select id="roadmapStatusFilter" class="input-control select-sm">
+              <option value="all">All Status</option>
+              <option value="pending">Pending Only</option>
+              <option value="completed">Completed Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="roadmapContent" class="roadmap-tiers-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: EXPLORE CAREERS ==================== -->
+    <section class="view" id="view-careers">
+      <div class="container page-container">
+        <div class="page-head">
+          <span class="section-eyebrow">CAREER INTELLIGENCE LIBRARY</span>
+          <h1>Explore High-Demand Career Paths</h1>
+          <p>Inspect required skills, day-to-day responsibilities, career stages, and beginner paths before running your gap analysis.</p>
+        </div>
+
+        <div class="glass-card filter-toolbar">
+          <div class="tier-tabs" id="careerCategoryTabs">
+            <button type="button" class="filter-tab active" data-category="all">All Roles</button>
+            <button type="button" class="filter-tab" data-category="Data & Analytics">Data & Analytics</button>
+            <button type="button" class="filter-tab" data-category="Data & AI">Data & AI</button>
+            <button type="button" class="filter-tab" data-category="Strategy & Analytics">Strategy</button>
+            <button type="button" class="filter-tab" data-category="Engineering">Engineering</button>
+            <button type="button" class="filter-tab" data-category="Product & Design">Design</button>
+            <button type="button" class="filter-tab" data-category="Security & Infrastructure">Security</button>
+          </div>
+          <input type="search" id="careerSearchInput" class="input-control search-sm" placeholder="Search role or skill (e.g., SQL, Figma)..." />
+        </div>
+
+        <div class="careers-grid" id="careersGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: USER PROFILE ==================== -->
+    <section class="view" id="view-profile">
+      <div class="container page-container">
+        <div class="page-head">
+          <span class="section-eyebrow">ACCOUNT & PREFERENCES</span>
+          <h1>Student Profile & Career Settings</h1>
+          <p>Keep your target role, dream company, and skill inventory updated for continuous dashboard tracking.</p>
+        </div>
+
+        <div class="profile-layout">
+          <form class="glass-card profile-form" id="profileForm">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="profName">Full Name</label>
+                <input type="text" id="profName" class="input-control" required />
+              </div>
+              <div class="form-group">
+                <label for="profEmail">Email Address</label>
+                <input type="email" id="profEmail" class="input-control" disabled />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="profTargetRole">Target Job Role</label>
+                <select id="profTargetRole" class="input-control">
+                  <option value="Data Analyst">Data Analyst</option>
+                  <option value="Business Analyst">Business Analyst</option>
+                  <option value="Data Scientist">Data Scientist</option>
+                  <option value="Software Developer">Software Developer</option>
+                  <option value="UI/UX Designer">UI/UX Designer</option>
+                  <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                  <option value="AI/ML Engineer">AI/ML Engineer</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="profDreamCompany">Dream Company</label>
+                <input type="text" id="profDreamCompany" class="input-control" placeholder="e.g., Amazon" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profExperience">Current Stage / Experience Level</label>
+              <select id="profExperience" class="input-control">
+                <option value="Student / Fresher">Student / Fresher</option>
+                <option value="Final-Year CS Student">Final-Year CS Student</option>
+                <option value="Internship Candidate">Internship Candidate</option>
+                <option value="Career Switcher">Career Switcher</option>
+                <option value="Junior Professional (1-2 yrs)">Junior Professional (1-2 yrs)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="profBio">Career Bio</label>
+              <textarea id="profBio" rows="3" class="input-control" placeholder="Briefly describe your academic background and goals..."></textarea>
+            </div>
+
+            <div class="form-message hidden" id="profileMessage"></div>
+
+            <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+          </form>
+
+          <div class="glass-card panel-card">
+            <h3>Saved Analysis History</h3>
+            <p class="muted mb-3">Previous skill-gap snapshots stored in SQLite</p>
+            <div id="profileHistoryList" class="history-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="brand-name-footer">SkillBridge</strong>
+        <p class="muted">Bridge the Gap. Build Your Future. • AI-Powered Career Intelligence Platform</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-goto="home">Home</a>
+        <a href="#careers" data-goto="careers">Explore Careers</a>
+        <a href="#analyzer" data-goto="analyzer">Skill Analyzer</a>
+        <a href="#roadmap" data-goto="roadmap">Roadmap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Auth Modal (Login / Register) -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="glass-card modal-card auth-modal-card">
+      <button type="button" class="modal-close" id="closeAuthModal" aria-label="Close">&times;</button>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">Create Account</button>
+      </div>
+
+      <h2 id="authModalTitle">Welcome Back to SkillBridge</h2>
+      <p class="muted mb-3" id="authModalSubtitle">Access your saved career dashboard and roadmap progress.</p>
+
+      <form id="authForm">
+        <div class="form-group hidden" id="authNameGroup">
+          <label for="authName">Full Name</label>
+          <input type="text" id="authName" class="input-control" placeholder="e.g., Priya Patel" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail">Email Address</label>
+          <input type="email" id="authEmail" class="input-control" placeholder="you@university.edu" required />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" class="input-control" placeholder="Minimum 6 characters" required />
+        </div>
+        <div class="form-row-2 hidden" id="authGoalGroup">
+          <div class="form-group">
+            <label for="authTargetRole">Target Role</label>
+            <select id="authTargetRole" class="input-control">
+              <option value="Data Analyst">Data Analyst</option>
+              <option value="Business Analyst">Business Analyst</option>
+              <option value="Data Scientist">Data Scientist</option>
+              <option value="Software Developer">Software Developer</option>
+              <option value="UI/UX Designer">UI/UX Designer</option>
+              <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+              <option value="AI/ML Engineer">AI/ML Engineer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="authDreamCompany">Dream Company</label>
+            <input type="text" id="authDreamCompany" class="input-control" placeholder="Optional" />
+          </div>
+        </div>
+
+        <div class="form-error hidden" id="authError"></div>
+
+        <button type="submit" class="btn btn-primary w-full" id="authSubmitBtn">Sign In</button>
+      </form>
+
+      <div class="auth-divider"><span>or evaluate instantly</span></div>
+      <button type="button" class="btn btn-secondary w-full" id="demoLoginModalBtn">
+        ⚡ One-Click Demo Student Login (Aarav Sharma)
+      </button>
+    </div>
+  </div>
+
+  <!-- Career Detail Modal -->
+  <div class="modal-backdrop hidden" id="careerModal" role="dialog" aria-modal="true" aria-labelledby="careerModalTitle">
+    <div class="glass-card modal-card career-modal-card">
+      <button type="button" class="modal-close" id="closeCareerModal" aria-label="Close">&times;</button>
+      <div id="careerModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Extract Skills from JD Modal (BeautifulSoup endpoint) -->
+  <div class="modal-backdrop hidden" id="jdModal" role="dialog" aria-modal="true" aria-labelledby="jdModalTitle">
+    <div class="glass-card modal-card">
+      <button type="button" class="modal-close" id="closeJdModal" aria-label="Close">&times;</button>
+      <span class="section-eyebrow">BEAUTIFULSOUP SKILL PARSER</span>
+      <h3 id="jdModalTitle">Extract Skills from Text or Resume Snippet</h3>
+      <p class="muted mb-3">Paste any resume summary, bio, or job snippet (plain text or HTML) and SkillBridge will detect & normalize matching skills.</p>
+      <textarea id="jdInputText" rows="5" class="input-control" placeholder="e.g., Experienced with Python, PostgreSQL, MS Excel, Power BI dashboards, and data cleaning..."></textarea>
+      <div class="modal-footer-actions">
+        <button type="button" class="btn btn-ghost" id="cancelJdBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="extractJdBtn">Detect & Add Skills</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
