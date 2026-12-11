@@ -8,7 +8,7 @@
  *   You can also override it temporarily via "?api=https://your-service.onrender.com".
  */
 (function () {
-  var RENDER_API_URL = "https://skillbridge-api.onrender.com";
+  var RENDER_API_URL = "https://skillbridge-api-nb5g.onrender.com";
 
   var params = new URLSearchParams(window.location.search);
   var queryOverride = params.get("api");
